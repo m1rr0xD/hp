@@ -1,0 +1,1271 @@
+
+/* ==============================
+   ОСНОВНЫЕ НАСТРОЙКИ
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #fdf7ee;
+    font-family: 'Montserrat', sans-serif;
+    color: #65464b;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* ==============================
+   ВСТУПИТЕЛЬНЫЙ ЭКРАН
+============================== */
+
+.hero {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    padding: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #fff1e8,
+        #ffe0e5,
+        #fff5e9
+    );
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+.hero.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-content {
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+
+    animation: introAppear 1.2s ease both;
+}
+
+.small-text {
+    margin-bottom: 15px;
+
+    color: #b77a7e;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.intro-content h1 {
+    color: #8f465b;
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 8vw, 48px);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.intro-description {
+    margin-top: 20px;
+
+    color: #a77c7e;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.envelope-hint {
+    margin-top: 15px;
+
+    color: #b77a7e;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+
+/* ==============================
+   ТОРТИК
+============================== */
+
+.cake-container {
+    position: relative;
+
+    width: 160px;
+    height: 125px;
+
+    margin: 35px auto 20px;
+}
+
+.cake-bottom {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+
+    width: 130px;
+    height: 40px;
+
+    background: #d87987;
+    border-radius: 8px 8px 15px 15px;
+}
+
+.cake-middle {
+    position: absolute;
+    bottom: 52px;
+    left: 25px;
+
+    width: 110px;
+    height: 32px;
+
+    background: #f2a6a6;
+    border-radius: 8px 8px 5px 5px;
+}
+
+.cake-top {
+    position: absolute;
+    bottom: 80px;
+    left: 35px;
+
+    width: 90px;
+    height: 20px;
+
+    background: #ffe1c5;
+    border-radius: 50% 50% 5px 5px;
+}
+
+.cake-plate {
+    position: absolute;
+    bottom: 7px;
+    left: 5px;
+
+    width: 150px;
+    height: 9px;
+
+    background: #fff;
+    border-radius: 50%;
+
+    box-shadow: 0 3px 8px #d8a0a0;
+}
+
+.candle {
+    position: absolute;
+    z-index: 2;
+
+    bottom: 98px;
+    left: 77px;
+
+    width: 7px;
+    height: 25px;
+
+    background: repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 4px,
+        #e98c9e 4px,
+        #e98c9e 7px
+    );
+
+    border-radius: 3px;
+}
+
+.flame {
+    position: absolute;
+    top: -15px;
+    left: -2px;
+
+    width: 11px;
+    height: 15px;
+
+    background: #ffb347;
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+    animation: flameMove 0.8s infinite alternate;
+}
+
+@keyframes flameMove {
+    from {
+        transform: rotate(-45deg) scale(1);
+    }
+
+    to {
+        transform: rotate(-40deg) scale(0.85);
+    }
+}
+
+
+/* ==============================
+   КОНВЕРТ
+============================== */
+
+.envelope {
+    position: relative;
+
+    display: block;
+
+    width: 150px;
+    height: 105px;
+
+    margin: 35px auto 0;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    perspective: 900px;
+    isolation: isolate;
+
+    animation: envelopeAppear 1.5s ease both;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    background: #f4a0b0;
+    border-radius: 7px;
+}
+
+.letter-wrapper {
+    position: absolute;
+    inset: 0;
+
+    z-index: 3;
+
+    overflow: visible;
+    pointer-events: none;
+}
+
+.envelope .letter {
+    position: absolute;
+
+    left: 12px;
+    bottom: 5px;
+
+    width: 126px;
+    height: 85px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 8px;
+
+    background: #fff9f0;
+    border-radius: 4px;
+
+    color: #d85c78;
+    text-align: center;
+
+    transform: translateY(0);
+
+    box-shadow: 0 2px 8px rgba(100, 50, 50, 0.12);
+}
+
+.letter-content {
+    width: 100%;
+}
+
+.letter-content span {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.letter-content p {
+    margin-bottom: 4px;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 19px;
+}
+
+.letter-content small {
+    display: block;
+
+    font-size: 8px;
+    line-height: 1.3;
+}
+
+.envelope-left,
+.envelope-right {
+    position: absolute;
+    inset: 0;
+
+    z-index: 4;
+
+    pointer-events: none;
+}
+
+.envelope-left {
+    background: #f6a6b5;
+
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        0 100%
+    );
+}
+
+.envelope-right {
+    background: #f29bad;
+
+    clip-path: polygon(
+        100% 0,
+        50% 55%,
+        100% 100%
+    );
+}
+
+.envelope-pocket {
+    position: absolute;
+    inset: 0;
+
+    z-index: 4;
+
+    background: #ffb8c5;
+
+    clip-path: polygon(
+        0 100%,
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%
+    );
+
+    pointer-events: none;
+}
+
+.envelope-flap {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 60%;
+
+    z-index: 5;
+
+    background: #ed899e;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin: top center;
+    transform-style: preserve-3d;
+
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+
+    transition:
+        transform 0.9s ease,
+        z-index 0s 0.45s;
+
+    pointer-events: none;
+}
+
+.envelope-flap::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: #f4a0b0;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform: rotateY(180deg);
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.envelope .heart {
+    position: absolute;
+
+    z-index: 6;
+
+    top: 38px;
+    left: 69px;
+
+    color: white;
+    font-size: 20px;
+
+    pointer-events: none;
+
+    transition: opacity 0.3s ease;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 2;
+}
+
+.envelope.open .heart {
+    opacity: 0;
+}
+
+.envelope.open .letter {
+    animation: letterReveal 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+}
+
+@keyframes letterReveal {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-70px);
+    }
+}
+
+
+/* ==============================
+   МОДАЛЬНОЕ ОКНО
+============================== */
+
+.photo-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 30;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(53, 30, 37, 0.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+}
+
+.photo-modal.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.photo-modal[hidden] {
+    display: none;
+}
+
+.modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 390px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 30px 24px 25px;
+
+    background: #fff9f0;
+    border: 1px solid rgba(217, 121, 140, 0.15);
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 50px rgba(45, 20, 30, 0.2);
+
+    transform: translateY(25px) scale(0.95);
+
+    transition: transform 0.5s ease;
+}
+
+.photo-modal.active .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.close-modal {
+    position: absolute;
+
+    top: 10px;
+    right: 15px;
+
+    width: 30px;
+    height: 30px;
+
+    border: none;
+    background: transparent;
+
+    color: #a65d70;
+    font-size: 27px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.modal-subtitle {
+    margin-bottom: 8px;
+
+    color: #bd8990;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.modal-content h2 {
+    margin-bottom: 10px;
+
+    color: #914c60;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.modal-description {
+    margin-bottom: 20px;
+
+    color: #a77c7e;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.modal-collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    margin: 0 auto 18px;
+
+    width: 100%;
+    max-width: 310px;
+}
+
+.modal-photo {
+    padding: 10px 10px 20px;
+
+    background: white;
+
+    box-shadow: 0 4px 14px rgba(90, 50, 50, 0.13);
+}
+
+.modal-photo img {
+    display: block;
+
+    width: 100%;
+    height: 125px;
+
+    object-fit: inherit;
+}
+
+.photo-one {
+    transform: rotate(-15deg);
+}
+
+.photo-two {
+    transform: rotate(7deg);
+}
+
+.photo-three {
+    grid-column: 1 / -1;
+
+    width: 50%;
+    margin: 0 auto;
+
+    transform: rotate(-5deg);
+}
+
+.photo-three img {
+    height: 145px;
+}
+
+.modal-footer {
+    margin-bottom: 18px;
+
+    color: #bd8990;
+    font-family: 'Great Vibes', cursive;
+    font-size: 22px;
+}
+
+.continue-button {
+    padding: 12px 28px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #d9798c;
+    color: white;
+
+    font-size: 12px;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.continue-button:hover {
+    background: #bd6076;
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   ОСНОВНАЯ СТРАНИЦА
+============================== */
+
+.greeting {
+    display: none;
+
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 55px 20px 40px;
+
+    background: #fdf7ee;
+    color: #65464b;
+}
+
+.greeting.visible {
+    display: block;
+    animation: greetingAppear 1s ease both;
+}
+
+.greeting-content {
+    width: 100%;
+    max-width: 480px;
+
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+.greeting-overline {
+    margin-bottom: 20px;
+
+    color: #bd8990;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.scribble {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+
+    margin: 0 auto 20px;
+
+    color: #d9798c;
+}
+
+.scribble span:nth-child(1),
+.scribble span:nth-child(3) {
+    font-size: 25px;
+}
+
+.scribble span:nth-child(2) {
+    font-size: 13px;
+}
+
+.greeting h1 {
+    margin-bottom: 20px;
+
+    color: #a95e70;
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 8vw, 44px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.lead {
+    max-width: 380px;
+
+    margin: 0 auto;
+
+    color: #987579;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.greeting-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 30px 0;
+
+    color: #d9798c;
+    font-size: 13px;
+}
+
+.greeting-divider::before,
+.greeting-divider::after {
+    content: "";
+
+    width: 65px;
+    height: 1px;
+
+    background: #e9c5c5;
+}
+
+
+/* ==============================
+   ОСНОВНОЙ ФОТОКОЛЛАЖ
+============================== */
+
+.collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+    width: 100%;
+    max-width: 420px;
+
+    margin: 35px auto;
+}
+
+.shot {
+    overflow: hidden;
+
+    padding: 7px 7px 20px;
+
+    background: #fff;
+
+    box-shadow: 0 5px 18px rgba(90, 50, 50, 0.12);
+}
+
+.shot img {
+    display: block;
+
+    width: 100%;
+    height: 175px;
+
+    object-fit: inherit;
+}
+
+.shot span {
+    display: block;
+
+    margin-top: 9px;
+
+    color: #a77c7e;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 19px;
+}
+
+.shot-one {
+    transform: rotate(-5deg);
+}
+
+.shot-two {
+    transform: rotate(4deg);
+}
+
+.shot-three {
+    grid-column: 1 / -1;
+
+    width: 72%;
+    margin: 0 auto;
+
+    transform: rotate(-2deg);
+}
+
+.shot-three img {
+    height: 210px;
+}
+
+.shot-4 {
+    transform: rotate(-6deg);
+}
+
+.shot-5 {
+    transform: rotate(5deg);
+}
+
+.shot-6 {
+    transform: rotate(-4deg);
+}
+
+.shot-7 {
+    transform: rotate(7deg);
+}
+
+.shot-8 {
+    transform: rotate(-6deg);
+}
+
+.shot-9 {
+    transform: rotate(7deg);
+}
+
+.shot-10 {
+    transform: rotate(-8deg);
+}
+
+.shot-11 {
+    transform: rotate(7deg);
+}
+
+.shot-12 {
+    transform: rotate(-9deg);
+}
+
+.shot-13 {
+    transform: rotate(7deg);
+}
+
+.tiny {
+    margin-top: 25px;
+
+    color: #bd8990;
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    /* Резервируем место, пока текст ещё не напечатан */
+    min-height: 18px;
+}
+
+
+/* ==============================
+   ЭФФЕКТ ПЕЧАТИ
+============================== */
+
+.typing-text {
+    visibility: hidden;
+}
+
+.typing-text.typing-active {
+    visibility: visible;
+}
+
+.typing-cursor::after {
+    content: "🦀";
+    display: inline-block;
+
+    margin-left: 3px;
+
+    color: #d9798c;
+
+    animation: typingCursor 0.7s infinite;
+}
+
+@keyframes typingCursor {
+    0%, 50% {
+        opacity: 1;
+    }
+
+    51%, 100% {
+        opacity: 0;
+    }
+}
+
+
+/* ==============================
+   КНОПКА ПОЖЕЛАНИЯ
+============================== */
+
+.wish-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 30px;
+    padding: 13px 25px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #d9798c;
+    color: white;
+
+    font-size: 11px;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.wish-button:hover {
+    background: #bd6076;
+    transform: translateY(-3px);
+}
+
+.wish-button span {
+    font-size: 15px;
+}
+
+
+/* ==============================
+   БЛОК ПОЖЕЛАНИЯ
+============================== */
+
+.wish {
+    padding: 85px 10px 30px;
+
+    scroll-margin-top: 30px;
+}
+
+.wish-decoration {
+    margin-bottom: 15px;
+
+    color: #d9798c;
+    font-size: 30px;
+}
+
+.wish-overline {
+    margin-bottom: 12px;
+
+    color: #bd8990;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.wish h2 {
+    margin-bottom: 25px;
+
+    color: #a95e70;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.wish p {
+    max-width: 390px;
+
+    margin: 10 auto 16px;
+
+    color: #987579;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.wish .wish-signature {
+    margin-top: 30px;
+
+    color: #a95e70;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+}
+
+.final-heart {
+    margin-top: 25px;
+
+    color: #d9798c;
+    font-size: 22px;
+
+    animation: heartbeat 1.5s infinite;
+}
+
+.page-footer {
+    margin-top: 55px;
+
+    color: #c49b9d;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+
+/* ==============================
+   YOUTUBE SURPRISE BUTTON
+============================== */
+
+.youtube-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 45px auto 35px;
+    padding: 25px 15px;
+}
+
+.youtube-caption {
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+    color: #c47d91;
+    margin-bottom: 25px;
+}
+
+.youtube-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 17px 30px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #e99caf, #d987a0);
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 8px 25px rgba(217, 135, 160, 0.3);
+    transition: all 0.35s ease;
+    overflow: hidden;
+    animation: youtubeAppear 1s ease both;
+}
+
+.youtube-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 32px rgba(217, 135, 160, 0.45);
+    background: linear-gradient(135deg, #eea9ba, #d77e99);
+}
+
+.youtube-button:active {
+    transform: scale(0.96);
+}
+
+.youtube-icon {
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.youtube-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: white;
+}
+
+.youtube-button-text {
+    white-space: nowrap;
+}
+
+.youtube-arrow {
+    font-size: 19px;
+    transition: transform 0.3s ease;
+}
+
+.youtube-button:hover .youtube-arrow {
+    transform: translate(3px, -3px);
+}
+
+.youtube-bottom-text {
+    margin-top: 20px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #b99ba2;
+}
+
+@keyframes youtubeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Мобильная версия */
+
+@media (max-width: 480px) {
+    .youtube-section {
+        margin-top: 55px;
+        padding: 20px 10px;
+    }
+
+    .youtube-caption {
+        font-size: 28px;
+    }
+
+    .youtube-button {
+        padding: 16px 24px;
+        font-size: 12px;
+    }
+
+    .youtube-bottom-text {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+
+
+
+/* ==============================
+   АНИМАЦИИ
+============================== */
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes envelopeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes greetingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+
+/* ==============================
+   МОБИЛЬНАЯ АДАПТАЦИЯ
+============================== */
+
+@media (max-width: 480px) {
+
+    .hero {
+        padding: 15px;
+    }
+
+    .cake-container {
+        margin-top: 25px;
+    }
+
+    .envelope {
+        margin-top: 25px;
+    }
+
+    .photo-modal {
+        padding: 12px;
+    }
+
+    .modal-content {
+        max-height: 92vh;
+        padding: 28px 17px 20px;
+    }
+
+    .modal-content h2 {
+        font-size: 22px;
+    }
+
+    .modal-photo img {
+        height: 155px;
+    }
+
+    .photo-three img {
+        height: 160px;
+    }
+
+    .greeting {
+        padding: 40px 17px 30px;
+    }
+
+    .shot img {
+        height: 145px;
+    }
+
+    .shot-three img {
+        height: 250px;
+    }
+
+    .wish {
+        padding-top: 65px;
+    }
+}
+
+/* Небольшие экраны по высоте */
+
+@media (max-height: 650px) {
+    .modal-content {
+        max-height: 94vh;
+        padding-top: 22px;
+        padding-bottom: 16px;
+    }
+
+    .modal-photo img {
+        height: 95px;
+    }
+
+    .photo-three img {
+        height: 110px;
+    }
+
+    .modal-description {
+        margin-bottom: 12px;
+    }
+}
+

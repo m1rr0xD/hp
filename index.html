@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fdf7ee">
+    <title>С днём рождения, Катюшка!</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ВСТУПИТЕЛЬНЫЙ ЭКРАН -->
+    <section class="hero" id="hero">
+        <div class="intro-content">
+
+            <p class="small-text">A special day for someone special</p>
+
+            <h1 class="typing-text">С днём рождения, <br>Катюшка!</h1>
+
+            <!-- ТОРТИК -->
+            <div class="cake-container">
+                <div class="cake-plate"></div>
+                <div class="cake-bottom"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-top"></div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+            </div>
+
+            <p class="intro-description">
+                Для тебя приготовлен небольшой сюрприз
+            </p>
+
+            <!-- КОНВЕРТ -->
+            <button class="envelope" id="envelope" aria-label="Открыть конверт">
+
+                <div class="envelope-back"></div>
+
+                <div class="letter-wrapper">
+                    <div class="letter">
+                        <div class="letter-content">
+                            <p>С днём рождения!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="envelope-left"></div>
+                <div class="envelope-right"></div>
+                <div class="envelope-pocket"></div>
+
+                <div class="envelope-flap"></div>
+
+                <div class="heart">♥</div>
+            </button>
+
+            <p class="envelope-hint">Нажми на конверт</p>
+
+        </div>
+    </section>
+
+
+    <!-- МОДАЛЬНОЕ ОКНО С ФОТОГРАФИЯМИ -->
+    <div class="photo-modal" id="photoModal" hidden>
+
+        <div class="modal-content">
+
+            <button
+                class="close-modal"
+                id="closeModal"
+                aria-label="Закрыть"
+            >×</button>
+
+            <p class="modal-subtitle">A LITTLE SURPRISE</p>
+
+            <h2>Немного воспоминаний ❤️</h2>
+
+            <p class="modal-description">
+                Некоторые моменты хочется сохранить навсегда.
+            </p>
+
+            <div class="modal-collage">
+
+                <div class="modal-photo photo-one">
+                    <img src="assets/photos/photo1.jpg" alt="Воспоминание 1">
+                </div>
+
+                <div class="modal-photo photo-two">
+                    <img src="assets/photos/photo2.jpg" alt="Воспоминание 2">
+                </div>
+
+                <div class="modal-photo photo-three">
+                    <img src="assets/photos/photo3.jpg" alt="Воспоминание 3">
+                </div>
+
+            </div>
+
+            <p class="modal-footer">
+                И это только начало...
+            </p>
+
+            <button class="continue-button" id="continueButton">
+                Продолжить ❤️
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- ОСНОВНАЯ СТРАНИЦА ПОЗДРАВЛЕНИЯ -->
+    <main class="greeting" id="greeting">
+
+        <div class="greeting-content">
+
+            <p class="greeting-overline">
+                A DAY TO REMEMBER
+            </p>
+
+            <div class="scribble">
+                <span>♡</span>
+                <span>✦</span>
+                <span>♡</span>
+            </div>
+
+            <h1>
+                С днём рождения,<br>
+                Катюшка!
+            </h1>
+
+            <p class="lead">
+                Сегодня твой день, и хочется, чтобы он был наполнен
+                улыбками, приятными моментами и самыми тёплыми эмоциями.
+            </p>
+
+            <div class="greeting-divider">
+                <span>✦</span>
+            </div>
+
+            <!-- ОСНОВНОЙ ФОТОКОЛЛАЖ -->
+            <div class="collage">
+
+                <div class="shot shot-one">
+                    <img src="assets/photos/photo1.jpg" alt="Наше воспоминание 1">
+                    <span>beautiful moment</span>
+                </div>
+
+                <div class="shot shot-two">
+                    <img src="assets/photos/photo2.jpg" alt="Наше воспоминание 2">
+                    <span>May your dreams come true</span>
+                </div>
+
+                <div class="shot shot-three">
+                    <img src="assets/photos/photo3.jpg" alt="Наше воспоминание 3">
+                    <span>More reasons to smile</span>
+                </div>
+
+                <div class="shot shot-4">
+                    <img src="assets/photos/photo4.jpg" alt="Наше воспоминание 4">
+                    <span>beautiful moment</span>
+                </div>
+
+                <div class="shot shot-5">
+                    <img src="assets/photos/photo5.jpg" alt="Наше воспоминание 5">
+                    <span>More unforgettable memories</span>
+                </div>
+
+                <div class="shot shot-6">
+                    <img src="assets/photos/photo6.jpg" alt="Наше воспоминание 6">
+                    <span>Always be yourself</span>
+                </div>
+
+                <div class="shot shot-7">
+                    <img src="assets/photos/photo7.jpg" alt="Наше воспоминание 7">
+                    <span>More genuine smiles</span>
+                </div>
+                <div class="shot shot-8">
+                    <img src="assets/photos/photo8.jpg" alt="Наше воспоминание 7">
+                    <span>A world full of happiness and love</span>
+                </div>
+                <div class="shot shot-9">
+                    <img src="assets/photos/photo9.jpg" alt="Наше воспоминание 7">
+                    <span>Nothing but beautiful moments</span>
+                </div>
+                <div class="shot shot-10">
+                    <img src="assets/photos/photo10.jpg" alt="Наше воспоминание 7">
+                    <span>May your wishes come true</span>
+                </div>
+                <div class="shot shot-11">
+                    <img src="assets/photos/photo11.jpg" alt="Наше воспоминание 7">
+                    <span>Beautiful things lie ahead</span>
+                </div>
+                <div class="shot shot-three">
+                    <img src="assets/photos/photo12.jpg" alt="Наше воспоминание 7">
+                    <span>The warmest memories</span>
+                </div>
+
+            </div>
+
+            <p class="tiny">
+                SOME MEMORIES ARE PRICELESS
+            </p>
+
+            <button class="wish-button" id="wishButton">
+                Прочитать пожелание
+                <span>↓</span>
+            </button>
+
+
+            <!-- БЛОК ПОЖЕЛАНИЯ -->
+            <section class="wish" id="wish">
+
+                <div class="wish-decoration">♡</div>
+
+                <p class="wish-overline">
+                    WITH LOVE
+                </p>
+
+                <h2>Для тебя...</h2>
+
+                <p>
+                    Катюшка, с днём рождения! ❤️
+                </p>
+
+                <p class="typing-text">
+    Желаю тебе побольше счастливых моментов,
+    искренних улыбок и людей, рядом с которыми
+    можно быть собой.
+</p>
+
+<p class="typing-text">
+    Пусть мечты постепенно становятся реальностью,
+    каждый новый день приносит что-то хорошее,
+    а поводов для радости всегда будет больше,
+    чем поводов для грусти.
+</p>
+
+                <p class="typing-text">
+                    Оставайся такой же замечательной,
+                    яркой и неповторимой.
+                </p>
+
+                <p class="wish-signature">
+                    С днём рождения! ❤️
+                </p>
+
+                <div class="final-heart">♥</div>
+
+                <div class="youtube-section">
+    <p class="youtube-caption">И ещё кое-что для тебя...</p>
+
+    <a
+        href="https://www.youtube.com/watch?v=rnjbemXGNmw"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="youtube-button"
+    >
+        <span class="youtube-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+            </svg>
+        </span>
+
+        <span class="youtube-button-text">
+            Посмотри кое-что ❤️
+        </span>
+
+        <span class="youtube-arrow">↗</span>
+    </a>
+
+    <p class="youtube-bottom-text">
+        Это маленький сюрприз специально для тебя
+    </p>
+</div>
+
+            </section>
+
+            <footer class="page-footer">
+                MADE WITH LOVE ♡
+            </footer>
+
+        </div>
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
